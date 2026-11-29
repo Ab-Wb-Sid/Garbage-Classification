@@ -1,0 +1,27 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+
+# Big files that must NOT go to GitHub
+waste_project*/
+feature_cache/
+data/
+dataset/
+*.zip
+*.npz
+
+# Experiment models (only best_model.joblib + config are needed by the app)
+artifacts/experiments/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+
+.env.*
+requirements_generated.txt
+*.log
