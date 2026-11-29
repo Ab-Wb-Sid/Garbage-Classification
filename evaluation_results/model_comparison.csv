@@ -1,0 +1,5 @@
+Rank,Experiment,Features,Best C,Val Macro-F1,Test Accuracy,Test Macro Precision,Test Macro Recall,Test Macro F1,Training Time (s),Classifier (ms/img),Feature Extraction (ms/img),Total Inference (ms/img),Model Size (MB)
+1,DeiT-Tiny + Random Forest,DeiT-Tiny embeddings,,0.8367,0.8285,0.8281,0.8288,0.8281,91.1063,0.0404,8.3799,8.4203,110.0631
+2,DeiT-Tiny + Logistic Regression,DeiT-Tiny embeddings,10.0,0.8166,0.8097,0.8102,0.8101,0.81,8.4011,0.0036,8.3799,8.3835,0.0291
+3,DeiT-Tiny + Linear SVM,DeiT-Tiny embeddings,0.01,0.816,0.8075,0.8072,0.8079,0.8072,12.2421,0.0034,8.3799,8.3833,0.0289
+4,HOG+Colour + Linear SVM,HOG + Colour Histogram,0.001,0.5504,0.5509,0.5476,0.5517,0.5481,140.2132,0.0192,8.8969,8.9161,0.1317

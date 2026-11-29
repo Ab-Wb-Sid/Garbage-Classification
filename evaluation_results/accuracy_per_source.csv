@@ -1,0 +1,5 @@
+Source,Test images,Accuracy
+garbage_dataset,808,0.828
+household_garbage,1608,0.8364
+trashnet,269,0.9182
+tricascade,1793,0.8081
