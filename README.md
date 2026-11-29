@@ -1,15 +1,4 @@
-﻿---
-title: TrashCan
-emoji: ♻️
-colorFrom: green
-colorTo: blue
-sdk: gradio
-python_version: "3.12.12"
-app_file: deployment/app.py
-pinned: false
----
-
-# 🗑️ TrashCan – Waste Classification (AIC354 Machine Learning Fundamentals)
+# 🗑️ TrashCan – Waste Classification 
 
 **Live demo:** [https://huggingface.co/spaces/AbWbSid/TrashCan](https://huggingface.co/spaces/AbWbSid/TrashCan)
 
@@ -134,11 +123,3 @@ Dataset: *TrashBusters/combined* (MIT), harmonised from TrashNet, Household Garb
 4. Review the change list, then select **Commit changes**. Check the repository's **Actions** or **Settings** only if you configure a build workflow; uploading to GitHub does not deploy the Space.
 
 No trained model or evaluation results are included until the full experiment has actually completed. The README's results section should be filled from `evaluation_results/MODEL_COMPARISON_REPORT.md` after that run.
-
-
-## Deployment package
-
-The minimal Gradio/ZeroGPU Space upload is prepared in [deployment/](deployment/). Use the [GitHub upload checklist](GITHUB_UPLOAD_CHECKLIST.md) for the file list, large-model handling, and remaining runtime checks.
-
-
-
