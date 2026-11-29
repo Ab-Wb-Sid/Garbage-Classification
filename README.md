@@ -1,21 +1,24 @@
 ﻿---
 title: TrashCan
-emoji: 🗑️
+emoji: ♻️
 colorFrom: green
 colorTo: blue
-sdk: docker
-app_port: 7860
+sdk: gradio
+python_version: "3.12.12"
+app_file: deployment/app.py
 pinned: false
 ---
 
 # 🗑️ TrashCan – Waste Classification (AIC354 Machine Learning Fundamentals)
 
-**Live demo:** `PASTE-YOUR-HUGGING-FACE-SPACE-LINK-HERE`
+**Live demo:** [https://huggingface.co/spaces/AbWbSid/TrashCan](https://huggingface.co/spaces/AbWbSid/TrashCan)
+
+**GitHub repository:** [https://github.com/Ab-Wb-Sid/Garbage-Classification](https://github.com/Ab-Wb-Sid/Garbage-Classification)
 
 TrashCan predicts whether a photo shows **cardboard, glass, metal, paper, plastic or trash**, shows the model's confidence and gives a simple disposal tip.
 The project compares **traditional ML (HOG + colour histogram)** with a **pretrained Vision Transformer used as a frozen feature extractor (DeiT-Tiny)**. The Transformer is never fine-tuned; all classifiers are scikit-learn models.
 
-> The front-matter block at the top of this file is the Hugging Face Spaces configuration (`sdk: docker`, `app_port: 7860`). On GitHub it is simply shown as a small table.
+> This repository's Space entry point is `deployment/app.py` (Gradio + ZeroGPU). For a Space created from the self-contained `deployment/` folder, use that folder's README, where `app_file` is `app.py`.
 
 ## Experiments
 
@@ -57,6 +60,7 @@ TrashCan/
 ├── app.py                         # Streamlit app "TrashCan"
 ├── Dockerfile                     # Hugging Face Spaces (Docker SDK) deployment
 ├── requirements.txt               # app libraries (replace with requirements_generated.txt, see below)
+├── deployment/                    # minimal Gradio + ZeroGPU Space package
 ├── download_dataset.py            # optional: download the full dataset locally
 ├── artifacts/                     # filled by the notebook: best_model.joblib, model_config.json, deit_processor/ ...
 ├── evaluation_results/            # filled by the notebook: comparison report, tables, charts
@@ -87,16 +91,14 @@ streamlit run app.py
 ```
 Or with Docker: `docker build -t trashcan . && docker run -p 7860:7860 trashcan` → open <http://localhost:7860>.
 
-### 4. Deploy on Hugging Face Spaces (Docker SDK)
-1. On <https://huggingface.co/new-space> choose **SDK: Docker → Blank**, name it `trashcan`, visibility Public.
-2. Upload these files to the Space (website "Files → Add file", or git):
-   `README.md`, `Dockerfile`, `requirements.txt`, `app.py`, `waste_features.py`, and the folder `artifacts/` **without** `artifacts/experiments/`.
-   (Not needed in the Space: the notebook, `evaluation_results/`, `download_dataset.py`.)
-3. The Space builds automatically (a few minutes; watch the *Logs*). Large files such as `best_model.joblib` are handled by Hugging Face when you upload through the website or the `hf` CLI. With plain `git` you need Git LFS/Xet.
-4. Open the Space URL, upload a photo, and check that a prediction appears.
-5. Paste the URL into the **first cell of the notebook** and into the *Live demo* line at the top of this README.
+### 4. Deploy on Hugging Face Spaces (Gradio + ZeroGPU)
+1. On <https://huggingface.co/new-space>, choose **Gradio** and select **ZeroGPU** in the Space hardware settings.
+2. Upload the contents of `deployment/` to the Space root. It contains the Gradio app, the shared `waste_features.py`, inference dependencies, selected `best_model.joblib`, and its configuration/processor files. Do not upload the dataset, feature cache, notebook, evaluation charts, or `artifacts/experiments/` to the Space.
+3. The README in `deployment/` sets `sdk: gradio`, Python `3.12.12`, and `app_file: app.py`. The app loads DeiT onto CUDA at startup, and its prediction handler uses `@spaces.GPU` to request ZeroGPU for inference.
+4. Inspect the build/runtime logs, upload a test image, and verify the result before sharing the Space URL. The selected model file is 27,313,216 bytes and is suitable for direct upload to Hugging Face Spaces.
+5. Paste the working Space URL into the **first cell of the notebook** and the *Live demo* line at the top of this README.
 
-The app downloads the pretrained DeiT-Tiny weights from Hugging Face at start-up (they are not stored in this repository). The first start of a free Space can take a minute.
+The frozen DeiT-Tiny weights are fetched from Hugging Face when the Space starts; the saved processor settings are included in `deployment/artifacts/deit_processor/`.
 
 ### 5. Publish on GitHub (optional)
 ```bash
@@ -136,5 +138,7 @@ No trained model or evaluation results are included until the full experiment ha
 
 ## Deployment package
 
-The minimal Hugging Face Space upload is prepared in [deployment/](deployment/). Use the [GitHub upload checklist](GITHUB_UPLOAD_CHECKLIST.md) for the file list, large-model handling, and remaining runtime checks.
+The minimal Gradio/ZeroGPU Space upload is prepared in [deployment/](deployment/). Use the [GitHub upload checklist](GITHUB_UPLOAD_CHECKLIST.md) for the file list, large-model handling, and remaining runtime checks.
+
+
 
